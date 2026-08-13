@@ -1,49 +1,229 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+    <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
 
-    <title>WebAR A-Frame Prototype</title>
+    <title>Tourism WebAR - Intelligent Travel Assistant</title>
 
     <!-- A-Frame -->
-    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
+    <!-- AR.js -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 
-  <body>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         AR APPLICATION
+    ========================== -->
+
     <a-scene
-      webxr="
-        requiredFeatures: hit-test, local-floor;
-        optionalFeatures: dom-overlay, anchors;
-    "
-      renderer="colorManagement: true;"
+        embedded
+        vr-mode-ui="enabled: false"
+        renderer="logarithmicDepthBuffer: true;"
+        arjs="sourceType: webcam; debugUIEnabled: false;"
     >
-      <a-camera></a-camera>
 
-      <a-light type="ambient" intensity="1"> </a-light>
+        <!-- Camera -->
+        <a-entity camera></a-entity>
 
-      <a-ring
-        id="reticle"
-        rotation="-90 0 0"
-        radius-inner="0.08"
-        radius-outer="0.12"
-        color="#00ff00"
-        visible="false"
-      >
-      </a-ring>
+        <!-- Tourism Marker -->
+        <a-marker preset="hiro" id="sigiriya-marker">
 
-      <a-box
-        id="arObject"
-        position="0 0.5 -2"
-        scale="0.3 0.3 0.3"
-        color="#4CC3D9"
-      >
-      </a-box>
+            <!-- Landmark placeholder -->
+            <a-box
+                position="0 0.5 0"
+                rotation="0 45 0"
+                color="#8B4513"
+                depth="1"
+                height="1"
+                width="1"
+            ></a-box>
+
+            <!-- Landmark Label -->
+            <a-text
+                value="SIGIRIYA ROCK FORTRESS"
+                position="0 1.4 0"
+                align="center"
+                color="#FFFFFF"
+                width="4"
+                look-at="[camera]"
+            ></a-text>
+
+        </a-marker>
+
     </a-scene>
 
-    <script src="app.js"></script>
-  </body>
+
+    <!-- =========================
+         APPLICATION HEADER
+    ========================== -->
+
+    <div class="app-header">
+
+        <div class="app-title">
+            <span class="app-icon">🌍</span>
+
+            <div>
+                <h1>TravelAR</h1>
+                <p>Intelligent Tourism Assistant</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         AR STATUS
+    ========================== -->
+
+    <div id="ar-status" class="status-card">
+
+        <div class="status-icon">
+            📷
+        </div>
+
+        <div>
+            <strong>Scan the Tourism Marker</strong>
+
+            <p>
+                Point your camera at the Hiro marker
+                to explore Sigiriya.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         LANDMARK INFORMATION
+    ========================== -->
+
+    <div id="landmark-card" class="landmark-card hidden">
+
+        <button
+            id="close-button"
+            class="close-button"
+            aria-label="Close"
+        >
+            ×
+        </button>
+
+        <div class="landmark-category">
+            HISTORICAL LANDMARK
+        </div>
+
+        <h2 id="landmark-name">
+            Sigiriya Rock Fortress
+        </h2>
+
+        <p id="landmark-description">
+            Discover one of Sri Lanka's most significant
+            historical and archaeological landmarks.
+        </p>
+
+        <div class="information-grid">
+
+            <div class="info-item">
+                <span>📍</span>
+                <div>
+                    <small>Location</small>
+                    <strong id="landmark-location">
+                        Central Province, Sri Lanka
+                    </strong>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span>🏛️</span>
+                <div>
+                    <small>Period</small>
+                    <strong id="landmark-period">
+                        5th Century
+                    </strong>
+                </div>
+            </div>
+
+        </div>
+
+        <button id="explore-button" class="primary-button">
+            Explore Landmark
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         TOURISM MENU
+    ========================== -->
+
+    <div id="tourism-menu" class="tourism-menu hidden">
+
+        <button class="menu-button" data-section="history">
+            <span>🏛️</span>
+            <span>History</span>
+        </button>
+
+        <button class="menu-button" data-section="architecture">
+            <span>🏗️</span>
+            <span>Architecture</span>
+        </button>
+
+        <button class="menu-button" data-section="nearby">
+            <span>📍</span>
+            <span>Nearby</span>
+        </button>
+
+        <button class="menu-button" data-section="recommendation">
+            <span>✨</span>
+            <span>Recommend</span>
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         INFORMATION MODAL
+    ========================== -->
+
+    <div id="information-modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button
+                id="modal-close"
+                class="close-button"
+            >
+                ×
+            </button>
+
+            <div id="modal-icon" class="modal-icon">
+                🏛️
+            </div>
+
+            <h2 id="modal-title">
+                History
+            </h2>
+
+            <p id="modal-text">
+                Information will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="./js/tourism-data.js"></script>
+    <script src="./js/app.js"></script>
+
+</body>
 </html>
